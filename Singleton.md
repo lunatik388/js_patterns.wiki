@@ -1,7 +1,7 @@
 ## Singleton
-
- Экземпляр в статическом свойстве
- function Universe() {
+**********Экземпляр в статическом свойстве**********
+````````````
+function Universe() {
  // имеется ли экземпляр, созданный ранее?
  if (typeof Universe.instance === “object”) {
  return Universe.instance;
@@ -18,3 +18,5 @@
  var uni = new Universe();
  var uni2 = new Universe();
  uni === uni2; // true
+
+ 
