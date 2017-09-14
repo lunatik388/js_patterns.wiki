@@ -53,12 +53,12 @@ CarMaker.factory = function (type) {
 };
 // специализированные конструкторы
 CarMaker.Compact = function () {
- this.doors = 4;
+      this.doors = 4;
 };
 CarMaker.Convertible = function () {
- this.doors = 2;
+      this.doors = 2;
 };
 CarMaker.SUV = function () {
- this.doors = 24;
+      this.doors = 24;
 };
 ``````````````````````````````````````````
