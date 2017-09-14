@@ -5,18 +5,18 @@
 
 ````````````
 function Universe() {
- // имеется ли экземпляр, созданный ранее?
- if (typeof Universe.instance === “object”) {
- return Universe.instance;
- }
- // создать новый экземпляр
- this.start_time = 0;
- this.bang = “Big”; 
- // сохранить его
- Universe.instance = this;
- // неявный возврат экземпляра:
- // return this;
- }
+    // имеется ли экземпляр, созданный ранее?
+    if (typeof Universe.instance === “object”) {
+       return Universe.instance;
+    }
+    // создать новый экземпляр
+    this.start_time = 0;
+    this.bang = “Big”; 
+    // сохранить его
+    Universe.instance = this;
+    // неявный возврат экземпляра:
+    // return this;
+}
  // проверка
  var uni = new Universe();
  var uni2 = new Universe();
@@ -27,16 +27,17 @@ function Universe() {
 Другой способ реализовать шаблон единственного экземпляра заключается в использовании замыкания для ограничения доступа к экземпляру. Это можно реализовать с помощью шаблона частных статических членов. Секрет состоит в том, чтобы переопределить конструктор:
 ````````````
 function Universe() {
- // сохраненный экземпляр
- var instance = this;
- // создать новый экземпляр
- this.start_time = 0;
- this.bang = “Big”;
- // переопределить конструктор
- Universe = function () {
- return instance;
- };
+    // сохраненный экземпляр
+    var instance = this;
+    // создать новый экземпляр
+    this.start_time = 0;
+    this.bang = “Big”;
+    // переопределить конструктор
+    Universe = function () {
+       return instance;
+    };
 }
+   
 // проверка
 var uni = new Universe();
 var uni2 = new Universe();
@@ -70,22 +71,22 @@ uni.constructor === Universe; // false
 
 ````````````
 function Universe() {
- // сохраненный экземпляр
- var instance;
-// переопределить конструктор
- Universe = function Universe() {
- return instance;
- };
- // перенести свойства прототипа
- Universe.prototype = this;
- // создать экземпляр
- instance = new Universe();
- // переустановить указатель на конструктор
- instance.constructor = Universe;
- // добавить остальную функциональность
- instance.start_time = 0;
- instance.bang = “Big”;
- return instance;
+    // сохраненный экземпляр
+    var instance;
+   // переопределить конструктор
+    Universe = function Universe() {
+       return instance;
+    };
+    // перенести свойства прототипа
+    Universe.prototype = this;
+    // создать экземпляр
+    instance = new Universe();
+    // переустановить указатель на конструктор
+    instance.constructor = Universe;
+    // добавить остальную функциональность
+    instance.start_time = 0;
+    instance.bang = “Big”;
+    return instance;
 }
 ````````````
 Теперь все проверки должны давать ожидаемые результаты:
@@ -111,15 +112,15 @@ uni.constructor === Universe; // true
 ````````````
 var Universe;
 (function () {
-var instance;
- Universe = function Universe() {
- if (instance) {
- return instance;
- }
- instance = this;
- // добавить остальную функциональность
- this.start_time = 0;
- this.bang = “Big”;
- };
+   var instance;
+    Universe = function Universe() {
+       if (instance) {
+          return instance;
+       }
+    instance = this;
+    // добавить остальную функциональность
+    this.start_time = 0;
+    this.bang = “Big”;
+    };
 }());
 ````````````
